@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SpiceCraft – Login</title>
+  <link rel="stylesheet" href="css/auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="auth-bg">
+    <div class="overlay"></div>
+    <div class="auth-container">
+      <div class="brand">
+        <div class="logo-icon">🍛</div>
+        <h1 class="brand-name">SpiceCraft</h1>
+        <p class="tagline">Authentic Flavours, Delivered Fresh</p>
+      </div>
+
+      <!-- TAB SWITCHER -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tab-signup" onclick="showTab('signup')">Sign Up</button>
+        <button class="tab-btn" id="tab-login" onclick="showTab('login')">Log In</button>
+      </div>
+
+      <!-- SIGN UP FORM -->
+      <div class="form-panel" id="signup-panel">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="su-name" placeholder="Enter your full name" />
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="su-email" placeholder="Enter your email" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="su-password" placeholder="Create a password" />
+        </div>
+        <div class="input-group">
+          <label>Confirm Password</label>
+          <input type="password" id="su-confirm" placeholder="Confirm your password" />
+        </div>
+        <p class="error-msg" id="su-error"></p>
+        <button class="submit-btn" onclick="handleSignup()">Create Account</button>
+        <p class="switch-text">Already have an account? <span onclick="showTab('login')">Log In</span></p>
+      </div>
+
+      <!-- LOG IN FORM -->
+      <div class="form-panel hidden" id="login-panel">
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="li-email" placeholder="Enter your email" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="li-password" placeholder="Enter your password" />
+        </div>
+        <p class="error-msg" id="li-error"></p>
+        <button class="submit-btn" onclick="handleLogin()">Log In</button>
+        <p class="switch-text">Don't have an account? <span onclick="showTab('signup')">Sign Up</span></p>
+      </div>
+    </div>
+  </div>
+  <script src="js/auth.js"></script>
+</body>
+</html>
