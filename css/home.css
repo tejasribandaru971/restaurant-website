@@ -155,19 +155,30 @@ body {
 }
 
 .deals-scroll-wrapper {
-  overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255,150,50,0.4) transparent;
+  overflow: hidden;
   padding-bottom: 8px;
+  position: relative;
+  /* Fade edges left and right */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
 }
-.deals-scroll-wrapper::-webkit-scrollbar { height: 4px; }
-.deals-scroll-wrapper::-webkit-scrollbar-thumb { background: rgba(255,150,50,0.4); border-radius: 2px; }
 
 .deals-track {
   display: flex;
   gap: 18px;
   width: max-content;
   padding: 4px 2px;
+  /* Smooth infinite scroll animation */
+  animation: dealsScroll 28s linear infinite;
+}
+
+.deals-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes dealsScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .deal-card {

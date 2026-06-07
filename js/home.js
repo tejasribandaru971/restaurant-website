@@ -113,10 +113,10 @@ const menuData = {
   }
 };
 
-// ===== RENDER DEALS =====
+// ===== RENDER DEALS (duplicated for seamless infinite loop) =====
 function renderDeals() {
   const track = document.getElementById('deals-track');
-  track.innerHTML = deals.map(d => `
+  const cardHTML = deals.map(d => `
     <div class="deal-card">
       <div class="deal-card-bg" style="background:linear-gradient(135deg, ${d.bg}, ${d.bg}99); font-size:70px; display:flex; align-items:center; justify-content:center;">${d.emoji}</div>
       <div class="deal-card-overlay"></div>
@@ -127,6 +127,8 @@ function renderDeals() {
       </div>
     </div>
   `).join('');
+  // Duplicate so the scroll loops seamlessly
+  track.innerHTML = cardHTML + cardHTML;
 }
 
 // ===== RENDER CATEGORIES =====
